@@ -34,7 +34,7 @@ Closing Droidesk doesn't stop running devices. Open Droidesk again any time to m
   - *16 KB pages* images are for testing apps on the newer memory page size.
 - **Memory** and **Internal storage:** 4 GB of memory and 16 GB of storage suit most uses.
 
-Images marked *Not downloaded* are fetched once and then shared by every device that uses them. **Check for new versions** asks Google for the current list, including previews such as Android 17.
+Images marked *Not downloaded* are fetched once and then shared by every device that uses them. **Check for new versions** asks Google for the current list, including betas such as Android 18.
 
 ### Root a device
 

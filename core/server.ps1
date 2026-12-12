@@ -1,7 +1,7 @@
 ﻿# // © https://saadbinyousaf.dev/ © //
 $ErrorActionPreference = 'Continue'
 $AppName    = 'Droidesk'
-$AppVersion = '1.0.1'
+$AppVersion = '1.0.2'
 $SiteUrl    = 'https://saadbinyousaf.dev/'
 $RepoUrl    = 'https://github.com/saadbinyousaf1/Droidesk'
 $ProgressPreference = 'SilentlyContinue'
@@ -36,7 +36,8 @@ $ApiNames  = @{
   '28' = '9'; '29' = '10'; '30' = '11'; '31' = '12'; '32' = '12L'; '33' = '13'; '34' = '14'
   '35' = '15'; '36' = '16'; '36.1' = '16 QPR'; '37' = '17'; '38' = '18'; '39' = '19'
 }
-$Codenames = @{ 'Baklava' = '16'; 'CinnamonBun' = '17' }
+$Codenames = @{ 'Baklava' = '16'; 'CinnamonBun' = '17'; 'Daifuku' = '18' }
+$BetaApis  = @('38')
 $DefaultDevices = @('pixel_9_pro', 'pixel_9', 'pixel_8', 'pixel_7_pro', 'pixel_7', 'pixel_6', 'pixel_tablet')
 
 $script:SerialName   = @{}
@@ -213,7 +214,8 @@ function Read-Ini($p) {
 }
 
 function Get-AndroidOf($key) {
-  if ($ApiNames.ContainsKey("$key")) { return @{ android = $ApiNames["$key"]; preview = $false; rank = [double]("$key" -replace '[^\d.]', '') } }
+  if ($ApiNames.ContainsKey("$key")) { return @{ android = $ApiNames["$key"]; preview = ($BetaApis -contains "$key"); rank = [double]("$key" -replace '[^\d.]', '') } }
+  if ("$key" -match '^(\d+)\.(\d+)$' -and $ApiNames.ContainsKey($matches[1])) { return @{ android = "$($ApiNames[$matches[1]]) QPR"; preview = ($BetaApis -contains $matches[1]); rank = [double]$key } }
   if ($Codenames.ContainsKey("$key")) { $n = $Codenames["$key"]; return @{ android = $n; preview = $true; rank = 20 + [double]$n + 0.5 } }
   if ("$key" -match '^\d+(\.\d+)?$') { return @{ android = "API $key"; preview = $false; rank = [double]$key } }
   @{ android = "$key"; preview = $true; rank = 999 }
@@ -413,7 +415,7 @@ function Get-Versions {
     } catch {}
   }
   if (-not $remote.Count) {
-    foreach ($k in '30', '31', '32', '33', '34', '35', '36') { $remote[$k] = @('google_apis_playstore', 'google_apis') }
+    foreach ($k in '30', '31', '32', '33', '34', '35', '36', '37', '38') { $remote[$k] = @('google_apis_playstore', 'google_apis') }
   }
   $inst = Get-InstalledImages
   $keys = @($remote.Keys) + @($inst.Keys) | Select-Object -Unique

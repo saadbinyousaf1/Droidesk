@@ -19,7 +19,7 @@ Use it to keep authenticator and private apps on a phone that lives on your PC, 
 ## Highlights
 
 - **No Android Studio.** Only the emulator, its command-line tools and the system images you pick are installed, inside the Droidesk folder.
-- **Any Android version.** Android 11 through 16 with Google Play or Google APIs images, plus Android 17 preview images as soon as Google publishes them.
+- **Any Android version.** Android 11 through 17 with Google Play or Google APIs images, plus the Android 18 beta and future previews as soon as Google publishes them.
 - **Root with Magisk in one step.** Pick a Stable, Beta or Canary Magisk build from its GitHub releases while creating a device, or root an existing one later.
 - **Portable.** Back the folder up, move it to another drive, or reinstall Windows and run Droidesk again. Every device comes back exactly as it was.
 - **One window.** Setup, downloads, creating and rooting run inside the app with a live console. No terminal windows to keep open.

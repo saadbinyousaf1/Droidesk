@@ -1,6 +1,13 @@
 <!-- // © https://saadbinyousaf.dev/ © // -->
 # Changelog
 
+## v1.0.2
+
+### Android versions
+- Android 18 (API 38) shows in the system image list, marked as a preview while it's in beta. Its codename, Daifuku, is recognised too, in case Google publishes images under that name.
+- Android 17 (API 37) is now listed without needing **Check for new versions** first.
+- Quarterly platform updates, such as API 37.1, are named after their Android version instead of showing a bare API number.
+
 ## v1.0.1
 
 ### Root
